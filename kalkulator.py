@@ -1,6 +1,6 @@
-# =========================================
+# ==========================================
 # KERANGKA UTAMA PROGRAM KALKULATOR
-# =========================================
+# ==========================================
 
 # (Tempat untuk menaruh fungsi-fungsi matematika nantinya)
 def tambah(a, b):
@@ -8,6 +8,14 @@ def tambah(a, b):
 
 def kurang(a, b):
     return a - b
+
+def kali(a, b):
+    return a * b
+
+def bagi(a, b):
+    if b == 0:
+        return "Error: Pembagian dengan nol tidak diperbolehkan!"
+    return a / b
 
 def main():
     # Perulangan agar program terus berjalan sampai pengguna memilih keluar
@@ -35,17 +43,18 @@ def main():
                 angka2 = float(input("Masukkan angka kedua: "))
 
                 if pilihan == '1':
-                    print(f"Hasil: {angka1} + {angka2} = {tambah(angka1, angka2)}")
+                    print(f"Hasil: {tambah(angka1, angka2)}")
                 elif pilihan == '2':
-                    print(f"Hasil: {angka1} - {angka2} = {kurang(angka1, angka2)}")
-                elif pilihan in ('3', '4'):
-                    print("Fitur perkalian/pembagian belum ditambahkan (tugas Anggota 3).")
+                    print(f"Hasil: {kurang(angka1, angka2)}")
+                elif pilihan == '3':
+                    print(f"Hasil: {kali(angka1, angka2)}")
+                elif pilihan == '4':
+                    print(f"Hasil: {bagi(angka1, angka2)}")
             except ValueError:
-                print("Error: Harap masukkan angka yang valid!")
+                print("Error: Masukkan harus berupa angka!")
 
         else:
-            print("Pilihan tidak valid! Silakan masukkan angka 1 sampai 5.")
+            print("Pilihan tidak valid. Silakan pilih angka 1 sampai 5.")
 
-# Titik awal eksekusi program
 if __name__ == "__main__":
     main()
